@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Izzham Aiman | Portfolio</title>
+    <!-- Bootstrap 5 CSS CDN Links -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Google Fonts for Tech Essence -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --transition-speed: 0.3s;
+            --tech-glow: 0 0 15px rgba(0, 123, 255, 0.5);
+            --tech-glow-secondary: 0 0 15px rgba(108, 117, 125, 0.4);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+            scroll-behavior: smooth;
+            padding-top: 56px;
+        }
+        .text-tech-mono {
+            font-family: 'Fira Code', monospace;
+        }
+        .navbar {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        /* Tech Digital Grid Essence */
+        .hero-section {
+            min-height: calc(100vh - 56px);
+            display: flex;
+            align-items: center;
+            position: relative;
+            background-image: radial-gradient(var(--bs-border-color) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .skill-badge {
+            transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+        .skill-badge:hover {
+            transform: translateY(-3px);
+            border-color: var(--bs-primary);
+            box-shadow: var(--tech-glow);
+            background-color: rgba(0, 123, 255, 0.1) !important;
+        }
+        .tech-card {
+            transition: all var(--transition-speed) ease;
+            border: 1px solid var(--bs-border-color);
+        }
+        .tech-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--bs-primary);
+            box-shadow: var(--tech-glow);
+        }
+        .timeline-item {
+            border-left: 2px dashed var(--bs-primary);
+            padding-left: 24px;
+            position: relative;
+        }
+        .timeline-item::before {
+            content: '</>';
+            font-family: 'Fira Code', monospace;
+            font-size: 10px;
+            font-weight: bold;
+            color: var(--bs-btn-hover-color);
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background-color: var(--bs-primary);
+            border-radius: 4px;
+            left: -12px;
+            top: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--tech-glow);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Customized Full-Bleed Profile Container */
+        .profile-container {
+            width: 280px; 
+            height: 320px; 
+            box-shadow: var(--tech-glow) !important; 
+            transform: rotate(2deg);
+            position: relative;
+        }
+        .profile-img-frame {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .profile-overlay-tag {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(33, 37, 41, 0.85);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border-top: 1px solid var(--bs-border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top bg-body-tertiary border-bottom">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-tech-mono" href="#home">&lt;IZZHAM.AIMAN/&gt;</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center text-tech-mono small">
+                    <li class="nav-item"><a class="nav-link" href="#about">01. About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#education">02. Education</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">03. Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">04. Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <button class="btn btn-link nav-link" id="themeToggle" aria-label="Toggle Theme">
+                            <i class="bi bi-sun-fill d-none" id="sunIcon"></i>
+                            <i class="bi bi-moon-stars-fill" id="moonIcon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section bg-body">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7 text-center text-lg-start">
+                    <h5 class="text-primary text-tech-mono mb-3">// Hi there, I am</h5>
+                    <h1 class="display-3 fw-bold mb-3">Muhammad Izzham Aiman</h1>
+                    <p class="lead text-muted mb-4">
+                        A passionate IT graduate specializing in <strong class="text-primary">Digital Technology</strong> and <strong class="text-primary">Programming</strong>. Eager to create, innovate, and compile solutions in the software landscape.
+                    </p>
+                    <div class="d-flex gap-3 justify-content-center justify-content-lg-start text-tech-mono">
+                        <a href="#contact" class="btn btn-primary btn-lg px-4 shadow" style="box-shadow: var(--tech-glow) !important;">Get In Touch</a>
+                        <a href="#about" class="btn btn-outline-secondary btn-lg px-4">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-center">
+                    <div class="position-relative d-inline-block">
+                        <!-- Neon Frame Profile Container -->
+                        <div class="rounded-3 mx-auto shadow border border-2 border-primary overflow-hidden profile-container">
+                            <img src="https://lh3.googleusercontent.com/pw/AP1GczND1gbK3bQulKfzkOGvmk0X8pmQh3b2-MqS8DQxC3VaIjQISUE4ckLZxVG3RCFLZmoSEhzHl-v53muiiAzQwhOvvQVrkQhbvBNJUa3suqvyqC_00jj-jkeiUlKYO17LsB3aQPSok0VQRqYJQdeNmhPl=w702-h644-s-no-gm?authuser=0" alt="Muhammad Izzham Aiman" class="profile-img-frame">
+                            <div class="text-center py-2 profile-overlay-tag">
+                                <span class="text-tech-mono small text-muted">&lt;IT_GRADUATE/&gt;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="my-0 opacity-10">
+
+    <!-- About Section -->
+    <section id="about" class="py-5 bg-body-tertiary reveal">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h6 class="text-primary text-tech-mono mb-2">01. Objective</h6>
+                    <h2 class="fw-bold mb-4">Career System Path</h2>
+                    <p class="lead fs-5 text-secondary lh-lg">
+                        A recent Diploma in Information Technology graduate from Politeknik Tuanku Syed Sirajuddin, Arau, Perlis, with a strong foundation in IT concepts and a keen interest in Programming. Seeking a hands-on internship opportunity in the IT/Software field to apply academic knowledge, gain practical industry experience, and further develop technical skills. Highly motivated, eager to learn, and committed to contributing positively while growing within a professional environment.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-5 bg-body reveal">
+        <div class="container py-5">
+            <h6 class="text-primary text-tech-mono text-center mb-2">02. History</h6>
+            <h2 class="fw-bold text-center mb-5">Education Timeline</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="timeline-item mb-5">
+                        <span class="text-primary fw-bold text-tech-mono">2023 - 2026</span>
+                        <h4 class="fw-semibold mt-2">Diploma of Information Technology (Digital Technology)</h4>
+                        <p class="text-muted mb-0">Politeknik Tuanku Syed Sirajuddin, Arau, Perlis</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="text-primary fw-bold text-tech-mono">2017 - 2022</span>
+                        <h4 class="fw-semibold mt-2">Sijil Pelajaran Malaysia (SPM)</h4>
+                        <p class="text-muted mb-0">SMJK Chio Min</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-5 bg-body-tertiary reveal">
+        <div class="container py-5">
+            <h6 class="text-primary text-tech-mono text-center mb-2">03. Stack</h6>
+            <h2 class="fw-bold text-center mb-5">Technical Toolkit</h2>
+            
+            <div class="row g-4 justify-content-center">
+                <!-- Languages -->
+                <div class="col-md-5">
+                    <div class="p-4 bg-body rounded shadow-sm h-100 tech-card">
+                        <h5 class="fw-bold mb-3 text-primary text-tech-mono"><i class="bi bi-code-slash me-2"></i>Core_Languages</h5>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis p-2 px-3 skill-badge text-tech-mono">Java</span>
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis p-2 px-3 skill-badge text-tech-mono">SQL</span>
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis p-2 px-3 skill-badge text-tech-mono">HTML</span>
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis p-2 px-3 skill-badge text-tech-mono">CSS</span>
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis p-2 px-3 skill-badge text-tech-mono">JavaScript</span>
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis p-2 px-3 skill-badge text-tech-mono">C++</span>
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis p-2 px-3 skill-badge text-tech-mono">Python</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Softwares & Tools -->
+                <div class="col-md-5">
+                    <div class="p-4 bg-body rounded shadow-sm h-100 tech-card">
+                        <h5 class="fw-bold mb-3 text-primary text-tech-mono"><i class="bi bi-cpu me-2"></i>Environment_Tools</h5>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis p-2 px-3 skill-badge text-tech-mono">VS Code</span>
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis p-2 px-3 skill-badge text-tech-mono">Visual Studio 2022</span>
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis p-2 px-3 skill-badge text-tech-mono">Android Studio</span>
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis p-2 px-3 skill-badge text-tech-mono">Git / GitHub</span>
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis p-2 px-3 skill-badge text-tech-mono">NetBeans IDE</span>
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis p-2 px-3 skill-badge text-tech-mono">Spyder IDE</span>
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis p-2 px-3 skill-badge text-tech-mono">jGrasp</span>
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis p-2 px-3 skill-badge text-tech-mono">Adobe Software</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Languages Spoken -->
+            <div class="row justify-content-center mt-4">
+                <div class="col-md-10 text-center text-tech-mono small">
+                    <p class="text-muted">
+                        <strong>const languages</strong> = ['English (Fluent)', 'Bahasa Melayu (Native)'];
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-body reveal">
+        <div class="container py-5">
+            <h6 class="text-primary text-tech-mono text-center mb-2">04. Ping</h6>
+            <h2 class="fw-bold text-center mb-5">Get In Touch</h2>
+            <div class="row g-4 justify-content-center" style="max-width: 800px; margin: 0 auto;">
+                <div class="col-md-6 text-center">
+                    <div class="p-4 bg-body rounded h-100 tech-card">
+                        <i class="bi bi-geo-alt fs-2 text-primary mb-3"></i>
+                        <h5 class="text-tech-mono">Location_</h5>
+                        <p class="text-muted small mb-0">Lunas, Kedah, Malaysia</p>
+                    </div>
+                </div>
+                <div class="col-md-6 text-center">
+                    <div class="p-4 bg-body rounded h-100 tech-card">
+                        <i class="bi bi-envelope fs-2 text-primary mb-3"></i>
+                        <h5 class="text-tech-mono">Email_</h5>
+                        <p class="mb-0"><a href="mailto:izzham.aiman.ahmad@gmail.com" class="text-decoration-none text-muted small text-tech-mono">izzham.aiman.ahmad@gmail.com</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-4 bg-body-tertiary border-top text-center text-muted small text-tech-mono">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 Muhammad Izzham Aiman. sys.status = "All rights reserved."</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle with Popper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Interactive Script Features -->
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+        const htmlElement = document.documentElement;
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-bs-theme');
+            if (currentTheme === 'dark') {
+                htmlElement.setAttribute('data-bs-theme', 'light');
+                sunIcon.classList.remove('d-none');
+                moonIcon.classList.add('d-none');
+            } else {
+                htmlElement.setAttribute('data-bs-theme', 'dark');
+                sunIcon.classList.add('d-none');
+                moonIcon.classList.remove('d-none');
+            }
+        });
+
+        function revealElements() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealElements);
+        revealElements();
+    </script>
+</body>
+</html>
